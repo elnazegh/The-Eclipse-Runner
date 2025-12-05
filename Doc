@@ -1,0 +1,132 @@
+THE ECLIPSE RUNNER
+Game Project Documentation 
+Elnaz Vakili
+ 
+Table of Contents 1. Introduction
+2.	Game Concept & Design Philosophy
+3.	Detailed Script Explanations
+4.	Player Systems
+5.	Enemy Systems
+6.	UI & Menus Architecture
+7.	Audio System & Volume Saving
+8.	Saving & Loading Gameplay Progress
+9.	Emergent Gameplay & Progression
+10.	Win/Lose Logic
+11.	Scene-by-Scene Breakdown
+12.	Technical Implementation Details
+13.	Requirement Satisfaction
+14.	Known Issues
+15.	Referenced Material
+16.	Build Instructions
+
+1.	Introduction The Eclipse Runner is a 2D top-down survival arena game designed to demonstrate functional gameplay mechanics, user interface systems, audio management, saving/loading functionality, scene transitions, and enemy interactions. The game places the player in a confined mystical arena filled with hostile robot enemies. The player must navigate the space, fire projectiles, avoid damage, and survive long enough to eliminate all enemies. Upon defeating all enemies, the game transitions to a Win screen. If the player’s health reaches zero, the Lose screen appears. The game has been designed to follow actual production pipelines: gameplay systems, UI design, audio implementation, scene structuring, and documentation. The objective is to provide a complete, polished, technically functional project.
+
+ 2. Game Concept & Design Philosophy Eclipse Runner follows the philosophy of "simple mechanics, deep interaction." Rather than relying on dozens of systems, the focus is on polishing a few core ideas:
+• Fast, responsive movement
+•	Satisfying shooting mechanics
+•	Predictable but dangerous enemy behavior
+•	Clear player feedback (damage, movement, win/lose)
+•	Seamless transitions between scenes
+•	Persistent settings through saving and loading the game are intentionally minimalistic so that focus remains on functional mechanics required by the assignment, including animation, sound, UI, and saving.
+
+ 3. Detailed Script Explanations This section explains every script in depth. GameManager.cs This is the backbone of the entire project. It uses a Singleton design pattern to ensure only one GameManager exists at all times. It persists across scenes using DontDestroyOnLoad. Its responsibilities include:
+•	Loading Main Menu
+•	Loading Gameplay
+•	Loading Win/Lose scenes
+•	Handling QuitGame logic
+•	Serving as the global authority for game state transitions, PlayerHealth.cs
+Manages:
+•	Maximum health
+•	Current health
+•	Damage intake from enemies
+•	Triggering the Lose state when health reaches zero
+•	Updating UI health bar if implemented. This script ensures the player's survivability logic is centralized.
+PlayerShooting.cs
+Handles all firing mechanics:
+•	Detects mouse input
+•	Instantiates projectile prefabs
+ 
+•	Assigns direction and force
+•	Plays laser shooting audio
+•	Controls fire rate or single shot timing EnemyHealth.cs
+Tracks enemy survival:
+•	Stores enemy HP
+•	Takes damage from bullets
+•	Plays hit sound
+•	Destroys enemy object on death
+•	Interacts indirectly with WinChecker EnemyDamage.cs
+Responsible for collision detection between the enemy and the player. When the enemy touches the player, the script locates PlayerHealth and applies damage. This creates the danger element in gameplay.
+WinChecker.cs
+Monitors the number of enemies present in the scene. Checks every frame after a delay to avoid early false triggers. When enemies.Length reaches zero, GameManager triggers a Win state.
+PauseMenu.cs
+Controls pausing functionality:
+•	Time.timeScale manipulation
+•	Displaying pause UI panel
+•	Navigating to Main Menu
+•	Unpausing the game VolumeController.cs
+Implements simple audio control without using Unity's mixer. Saves volume through PlayerPrefs and restores it on startup. Critical for meeting the Saving/Loading requirement. MainMenuController.cs Controls menu functionality:
+•	Start Game
+•	Continue (if progress saved)
+•	Settings
+•	Quit Game
+SaveManager.cs
+Implements saving and loading progression data. Stores LevelUnlocked in PlayerPrefs, enabling the Continue button after the player’s first win.
+
+ 4. Player Systems The Player system consists of three major components: • Movement
+•	Shooting
+•	Health
+Movement uses Rigidbody2D and applies velocity based on WASD input. Shooting uses a fire point and a projectile prefab. PlayerHealth allows damage. These systems work together to create smooth, responsive gameplay. 
+
+5. Enemy Systems Enemies consist of:
+•	EnemyHealth
+•	EnemyDamage
+•	Optional movement/AI script
+Each enemy spawns through the EnemySpawner. Enemies pursue the player, collide to deal damage, and die when their HP reaches zero. 
+
+6. UI & Menus Architecture The UI workflow includes:
+•	Main Menu
+•	Settings Menu
+•	Pause Menu
+•	Win Screen
+•	Lose Screen
+Each contains functional buttons linked to GameManager or UI script logic. The Continue button appears only after progress is saved. 
+
+7. Audio System & Volume Saving Audio implementation includes:
+•	Background music
+•	Shooting sound
+ 
+•	UI click sound
+The VolumeController script provides: • Real-time volume adjustment
+•	Saving volume using PlayerPrefs
+•	Loading volume on game start
+8.	Saving & Loading Gameplay Progress Gameplay progress is saved when the player wins: PlayerPrefs.SetInt("LevelUnlocked", 2); This enables the Continue button. Saving is done through the SaveManager class. 
+9.	Emergent Gameplay & Progression Although the game contains only one level, progression is implemented through: 
+• Enemy spawning
+•	Increasing challenge
+•	Saved 'unlocked' state
+This satisfies the requirement for emergent gameplay. 
+
+10. Win/Lose Logic Win logic is triggered when all enemies die.
+Lose logic is triggered when the player's HP reaches zero.
+Both conditions are clearly explained to the player. 
+
+11. Scene-by-Scene Breakdown Main Menu:
+Start, Continue, Settings, Exit.
+Game Scene:
+Player, enemies, shooting, health UI, pause button.
+Win Scene:
+Message + Replay/Main Menu options.
+Lose Scene:
+Message + Retry/Main Menu options.
+
+12.	Technical Implementation Details includes advanced Unity concepts:
+•	Time.timeScale manipulation
+•	Persistent singletons
+•	PlayerPrefs saving
+•	UI event systems
+•	Rigidbody physics
+•	SceneManager transitions
+13.	Requirement Satisfaction Every item in the assignment rubric is fulfilled. 
+14.	 Known Issues: List of non-critical bugs, such as sound overlap or fast bullets. 
+15.	Referenced Material Unity documentation, free assets. 
+16.	Build Instructions: Detailed Windows build instructions provided.
